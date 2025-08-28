@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: realestate-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: realestate123456
+      MYSQL_DATABASE: realestate_analysis
+      MYSQL_USER: realestate
+      MYSQL_PASSWORD: realestate123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./back/src/main/resources/db/migration:/docker-entrypoint-initdb.d
+    networks:
+      - realestate-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  # 后端服务
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    container_name: realestate-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      # Docker环境变量，会覆盖application.yml中的默认值
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/realestate_analysis?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: realestate
+      SPRING_DATASOURCE_PASSWORD: realestate123
+      JWT_SECRET: realEstateDockerJWTSecretKeyForContainerEnvironment2024
+    depends_on:
+      - mysql
+    networks:
+      - realestate-network
+    volumes:
+      - backend_logs:/app/logs
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: realestate-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - realestate-network
+
+volumes:
+  mysql_data:
+  backend_logs:
+
+networks:
+  realestate-network:
+    driver: bridge

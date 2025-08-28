@@ -1,0 +1,78 @@
+# 编译输出
+back/target/
+back/build/
+frontend/dist/
+frontend/build/
+
+# 依赖目录
+back/node_modules/
+frontend/node_modules/
+back/npm-cache/
+
+# IDE文件
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# 日志文件
+*.log
+logs/
+back/logs/
+
+# 环境配置文件
+.env
+.env.local
+.env.production
+
+# 数据库文件
+*.db
+*.sqlite
+
+# Maven包装器
+back/.mvn/wrapper/maven-wrapper.jar
+back/.mvn/wrapper/maven-wrapper.properties
+
+# Spring Boot
+back/HELP.md
+
+# Docker相关
+.docker/
+
+# 备份文件
+*.bak
+*.backup
+backups/
+
+# 临时文件
+*.swp
+*.swo
+*~
+
+# 测试覆盖率报告
+coverage/
+*.lcov
+
+# 打包文件
+*.tar.gz
+*.zip
+*.rar
+
+# 证书文件
+*.pem
+*.key
+*.crt
+nginx/ssl/
+
+# 本地配置
+local.properties
